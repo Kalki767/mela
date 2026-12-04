@@ -256,8 +256,7 @@
 }
 
 .sb-topbar-actions .lang-picker,
-.sb-topbar-actions .icon-action-btn,
-.sb-topbar-actions .quick-exit-btn {
+.sb-topbar-actions .icon-action-btn {
   min-height: 32px;
   height: 32px;
   min-width: 0;
@@ -276,14 +275,9 @@
 }
 
 .sb-topbar-actions .lang-picker svg,
-.sb-topbar-actions .icon-action-btn svg,
-.sb-topbar-actions .quick-exit-btn svg {
+.sb-topbar-actions .icon-action-btn svg {
   width: 14px;
   height: 14px;
-}
-
-.sb-topbar-actions .quick-exit-btn {
-  background: #f2f0eb;
 }
 
 .sb-icon-circle {
@@ -419,8 +413,7 @@
   }
 
   .sb-topbar-actions .lang-picker,
-  .sb-topbar-actions .icon-action-btn,
-  .sb-topbar-actions .quick-exit-btn {
+  .sb-topbar-actions .icon-action-btn {
     padding: 0 7px;
     font-size: 12px;
   }
@@ -431,12 +424,6 @@
   }
 
   .sb-icon-circle {
-    display: none;
-  }
-}
-
-@media (max-width: 420px) {
-  .sb-topbar-actions .quick-exit-btn span {
     display: none;
   }
 }

@@ -174,7 +174,8 @@ export function DesktopLanding({ onEnterPin }: { onEnterPin: () => void }) {
           <h1 className="ld-hero-title">Your safe space to heal.</h1>
           <p className="ld-hero-sub">
             SeneBel offers trauma-informed healing lessons, a locked private journal, and verified multilingual
-            counsellors—with zero sign-up required.
+            counsellors with zero 
+            sign-up required.
           </p>
 
           <div className="ld-hero-cta-row">
