@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
 import { useRouter } from 'next/navigation'
 import { ROUTES } from '@/constants/routes'
-import { useTopbar } from '@/components/layout'
 import { emit } from '@/lib/events'
 import { secureGet, secureSet } from '@/lib/secure-storage'
 import './HealingJourney.css'
@@ -217,14 +216,8 @@ export function HealingJourneyView({ initialLessonId }: { initialLessonId?: stri
 
   const lesson = LESSONS[step - 1] ?? LESSONS[1]
   const totalSteps = LESSONS.length
+  const coursePct = Math.min(100, Math.round((lesson.step / totalSteps) * 100))
   const audioPct = Math.min(100, Math.round((elapsedSec / lesson.durationSec) * 100))
-
-  useTopbar({
-    title: COURSE_TITLE,
-    backHref: ROUTES.DASHBOARD,
-    progress: { current: lesson.step, total: totalSteps },
-    showBell: false,
-  })
 
   useEffect(() => {
     if (initialLessonId) {
@@ -313,6 +306,25 @@ export function HealingJourneyView({ initialLessonId }: { initialLessonId?: stri
 
   return (
     <main id="main-content" className="sb-healing" aria-label={lesson.title}>
+      <div className="hj-course-bar">
+        <span className="hj-course-name">{COURSE_TITLE}</span>
+        <div className="hj-course-progress">
+          <div
+            className="hj-course-track"
+            role="progressbar"
+            aria-valuenow={lesson.step}
+            aria-valuemin={1}
+            aria-valuemax={totalSteps}
+            aria-label={`Lesson ${lesson.step} of ${totalSteps}`}
+          >
+            <div className="hj-course-fill" style={{ width: `${coursePct}%` }} />
+          </div>
+          <span className="hj-course-count">
+            {lesson.step} / {totalSteps}
+          </span>
+        </div>
+      </div>
+
       <div className="hj-grid">
         <div>
           <h1 className="hj-title">{lesson.title}</h1>

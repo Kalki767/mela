@@ -92,6 +92,7 @@
   color: #292e2a;
   font-size: 14px;
   font-weight: 500;
+  white-space: nowrap;
   transition: background-color 140ms ease, color 140ms ease;
 }
 
@@ -205,7 +206,7 @@
 }
 
 .sb-top-track {
-  width: 220px;
+  width: 160px;
   height: 6px;
   border-radius: 999px;
   background: #ceccc4;

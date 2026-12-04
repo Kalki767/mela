@@ -27,6 +27,11 @@ type SidebarNavItem = {
 }
 
 const TopbarContext = createContext<(config: TopbarConfig | null) => void>(() => {})
+const PlatformHeaderActiveContext = createContext(false)
+
+export function useInsidePlatformShell(): boolean {
+  return useContext(PlatformHeaderActiveContext)
+}
 
 export function useTopbar(config: TopbarConfig | null) {
   const setConfig = useContext(TopbarContext)
@@ -172,20 +177,50 @@ function getDefaultTopbar(pathname: string): TopbarConfig {
   if (pathname === ROUTES.DASHBOARD) return { title: 'Home', showBell: true }
   if (pathname.startsWith(ROUTES.HEALING)) {
     return {
-      title: 'Healing Path: Understanding Trauma',
+      title: 'Healing Journey',
       backHref: ROUTES.DASHBOARD,
-      progress: { current: 2, total: 8 },
-      showBell: false,
+      showBell: true,
     }
   }
-  if (pathname.startsWith(ROUTES.JOURNAL)) return { title: 'Private Journal', showBell: true }
-  if (pathname.startsWith(ROUTES.SUPPORT)) return { title: 'Talk to someone', showBell: true }
-  if (pathname.startsWith(ROUTES.COURSES)) return { title: 'Build your future', showBell: true }
-  if (pathname.startsWith(ROUTES.SETTINGS)) return { title: 'Privacy & Security', showBell: true }
-  if (pathname.startsWith(ROUTES.URGENT_CARE)) return { title: 'Urgent care', showBell: true }
-  if (pathname.startsWith(ROUTES.REPORTING)) return { title: 'Reporting & referrals', showBell: true }
-  if (pathname.startsWith(ROUTES.SAFETY)) return { title: 'Safety', showBell: true }
-  if (pathname.startsWith(ROUTES.SUPPORTER)) return { title: 'Supporter guide', showBell: true }
+  if (pathname.startsWith(`${ROUTES.JOURNAL}/`)) {
+    return { title: 'Private Journal', backHref: ROUTES.JOURNAL, showBell: true }
+  }
+  if (pathname === ROUTES.JOURNAL) {
+    return { title: 'Private Journal', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(`${ROUTES.SUPPORT}/`)) {
+    return { title: 'Talk to someone', backHref: ROUTES.SUPPORT, showBell: true }
+  }
+  if (pathname === ROUTES.SUPPORT) {
+    return { title: 'Talk to someone', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(`${ROUTES.COURSES}/`)) {
+    return { title: 'Build your future', backHref: ROUTES.COURSES, showBell: true }
+  }
+  if (pathname === ROUTES.COURSES) {
+    return { title: 'Build your future', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(ROUTES.SETTINGS)) {
+    return { title: 'Privacy & Security', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(ROUTES.URGENT_CARE)) {
+    return { title: 'Urgent care', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(`${ROUTES.REPORTING}/`)) {
+    return { title: 'Reporting & referrals', backHref: ROUTES.REPORTING, showBell: true }
+  }
+  if (pathname === ROUTES.REPORTING) {
+    return { title: 'Reporting & referrals', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(ROUTES.SAFETY)) {
+    return { title: 'Safety', backHref: ROUTES.DASHBOARD, showBell: true }
+  }
+  if (pathname.startsWith(`${ROUTES.SUPPORTER}/`)) {
+    return { title: 'Supporter guide', backHref: ROUTES.SUPPORTER, showBell: true }
+  }
+  if (pathname === ROUTES.SUPPORTER) {
+    return { title: 'Supporter guide', showBell: true }
+  }
   return { title: 'Home', showBell: true }
 }
 
@@ -306,7 +341,8 @@ export function PlatformShell({ children }: { children: ReactNode }) {
   }
 
   return (
-    <TopbarContext.Provider value={setCustomTopbar}>
+    <PlatformHeaderActiveContext.Provider value={Boolean(topbar.backHref)}>
+      <TopbarContext.Provider value={setCustomTopbar}>
       <div className="sb-shell">
         <a href="#main-content" className="skip-link visually-hidden">
           Skip to main content
@@ -334,7 +370,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
               </button>
 
               {topbar.backHref && (
-                <Link href={topbar.backHref} className="sb-back-btn" aria-label="Back to Home" title="Back to Home">
+                <Link href={topbar.backHref} className="sb-back-btn" aria-label="Back" title="Back">
                   <ArrowLeftIcon />
                 </Link>
               )}
@@ -411,6 +447,7 @@ export function PlatformShell({ children }: { children: ReactNode }) {
           </button>
         </div>
       </div>
-    </TopbarContext.Provider>
+      </TopbarContext.Provider>
+    </PlatformHeaderActiveContext.Provider>
   )
 }
